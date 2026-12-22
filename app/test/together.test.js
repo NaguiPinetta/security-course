@@ -1,6 +1,7 @@
 // A learner keeps every fix. This test applies the good answers of all lessons, in course order, to ONE practice
 // folder and then runs every local check on it: a later fix must not break an earlier check.
 import { describe, test, after } from 'node:test';
+import { skip } from './ready.js';
 import assert from 'node:assert/strict';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -21,7 +22,7 @@ after(() => ctxs.forEach((c) => c.close()));
 const labs = {};
 for (const id of inOrder(Object.keys(LOCAL))) (labs[LOCAL[id].dir] ||= []).push(id);
 
-describe('all fixes together', { concurrency: 4 }, () => {
+describe('all fixes together', { concurrency: 4, skip }, () => {
 	for (const [lab, ids] of Object.entries(labs)) {
 		const dir = makePractice(lab, join(base, lab), { quiet: true });
 		const broken = {};

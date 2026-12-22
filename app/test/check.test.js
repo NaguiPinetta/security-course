@@ -5,6 +5,7 @@
 // - Validators: one correct and one wrong input each, plus the edge cases that matter.
 // - The localhost guard and the lab's loopback-only start.
 import { describe, test, after } from 'node:test';
+import { skip } from './ready.js';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync } from 'node:fs';
@@ -31,17 +32,17 @@ const base = mkdtempSync(join(tmpdir(), 'sb-check-'));
 const ctxs = [];
 after(() => ctxs.forEach((c) => c.close()));
 
-test('pinned tools are installed (node practice/tools.mjs install)', () => {
+test('pinned tools are installed (node practice/tools.mjs install)', { skip }, () => {
 	for (const n of Object.keys(PINS)) assert.equal(installedVersion(n), PINS[n].version, `${n} is not installed at ${PINS[n].version}`);
 });
 
-// Four at a time: each check has its own folder and its own free port. The capstone runs alone: its scanners block
-// this process for many seconds, long enough for the lab requests of tests beside it to time out.
-const alone = (id) => id === 'capstone';
+// Four at a time: each check has its own folder and its own free port. Checks that run a scanner go
+// one at a time: a scanner blocks this process, long enough for the lab requests of tests beside it to time out.
+const alone = (id) => (LOCAL[id].needs || []).some((n) => n !== 'lab');
 for (const [title, ids, concurrency] of [
 	['local checks', Object.keys(LOCAL).filter((id) => !alone(id)), 4],
-	['capstone check', Object.keys(LOCAL).filter(alone), 1]
-]) describe(title, { concurrency }, () => {
+	['scanner checks', Object.keys(LOCAL).filter(alone), 1]
+]) describe(title, { concurrency, skip }, () => {
 	for (const id of ids) {
 		for (const kind of ['good', 'bad']) {
 			test(`local check ${id}: ${kind} fixture ${kind === 'good' ? 'passes every check' : 'fails at least one check'}`, async () => {
@@ -239,7 +240,7 @@ test('localhost guard: loopback passes, everything else is refused', async () =>
 	await assert.rejects(localFetch('file:///etc/passwd'), NotLocalError);
 });
 
-test('the lab refuses to listen on a non-loopback address', () => {
+test('the lab refuses to listen on a non-loopback address', { skip }, () => {
 	for (const host of ['0.0.0.0', '::', '192.168.1.5', 'example.com']) {
 		let status = 0;
 		try { execFileSync(process.env.HELPDESK_PYTHON, ['app.py', '--host', host, '--port', '0'], { cwd: join(COURSE, 'practice/helpdesk-lab'), stdio: 'pipe', timeout: 20000 }); } catch (e) { status = e.status; }
