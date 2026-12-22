@@ -1,0 +1,27 @@
+# Course rules for Semgrep CE, Module 3 (original, for the Security for builders course).
+rules:
+  - id: course.python.weak-random-for-secrets
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A code, token, key or password is made with the `random` module, which is predictable and not meant for
+      security. Use the `secrets` module, for example secrets.token_urlsafe(32). (Lesson 3.6)
+    metadata:
+      cwe: "CWE-338: Use of Cryptographically Weak Pseudo-Random Number Generator (PRNG)"
+      lesson: "3.6"
+    patterns:
+      - pattern: $NAME = $VALUE
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: (?i).*(code|token|secret|password|passwd|key|otp|nonce|salt|session).*
+      - metavariable-pattern:
+          metavariable: $VALUE
+          pattern-either:
+            - pattern: <... random.randint(...) ...>
+            - pattern: <... random.randrange(...) ...>
+            - pattern: <... random.random() ...>
+            - pattern: <... random.choice(...) ...>
+            - pattern: <... random.choices(...) ...>
+            - pattern: <... random.sample(...) ...>
+            - pattern: <... random.getrandbits(...) ...>
+            - pattern: <... random.randbytes(...) ...>

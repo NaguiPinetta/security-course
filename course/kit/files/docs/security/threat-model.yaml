@@ -1,0 +1,49 @@
+# Threat model: <your service>. Kit file from "Security for builders", Module 4.
+# Everything below is a SAMPLE for a made-up upload feature. Replace all of it with your own system.
+#
+# stride: S spoofing, T tampering, R repudiation, I information disclosure, D denial of service,
+#         E elevation of privilege
+# status: decided (agreed), guess (not verified) or open (needs work; the owner drives it)
+# impact and likelihood: 1 low, 2 medium, 3 high. Score = impact x likelihood.
+# response: mitigate (add "test") or accept (add "reason")
+
+boundaries:
+  - { id: b1, name: SAMPLE browser to app }
+
+flows:
+  - { id: f1, from: browser, to: app, data: SAMPLE uploaded document, crosses: [b1] }
+
+threats:
+  - id: t1
+    flow: f1
+    stride: E
+    threat: SAMPLE an uploaded file is run by the server
+    control: SAMPLE store uploads outside the code and never execute them
+    owner: sample-owner
+    status: open
+    impact: 3
+    likelihood: 2
+    response: mitigate
+    test: SAMPLE an uploaded script is served as a download
+  - id: t2
+    flow: f1
+    stride: I
+    threat: SAMPLE one user downloads another user's document
+    control: SAMPLE check the owner on every download
+    owner: sample-owner
+    status: open
+    impact: 3
+    likelihood: 2
+    response: mitigate
+    test: SAMPLE a second account gets 404
+  - id: t3
+    flow: f1
+    stride: D
+    threat: SAMPLE very large uploads fill the disk
+    control: SAMPLE maximum size per file and per user
+    owner: sample-owner
+    status: guess
+    impact: 2
+    likelihood: 1
+    response: accept
+    reason: SAMPLE internal tool with few users

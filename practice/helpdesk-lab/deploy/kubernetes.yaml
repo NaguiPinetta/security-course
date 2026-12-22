@@ -1,0 +1,23 @@
+# Practice manifest for scanning only (Lesson 12.3): never apply it to a cluster.
+# PLANTED (Lesson 12.3): privileged, root allowed, no limits, writable root filesystem, host network
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: helpdesk
+  namespace: helpdesk
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: helpdesk }
+  template:
+    metadata:
+      labels: { app: helpdesk }
+    spec:
+      hostNetwork: true
+      containers:
+        - name: helpdesk
+          image: registry.example.com/helpdesk:latest
+          ports:
+            - containerPort: 5050
+          securityContext:
+            privileged: true

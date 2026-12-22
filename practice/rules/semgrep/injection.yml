@@ -1,0 +1,52 @@
+# Course rules for Semgrep CE (original, for the Security for builders course). Run offline with:
+#   semgrep scan --metrics=off --disable-version-check --config practice/rules/semgrep <path>
+rules:
+  - id: course.python.sql-built-from-strings
+    languages: [python]
+    severity: ERROR
+    message: >-
+      SQL is built by pasting values into the query text (f-string, +, % or .format). If any part comes from a
+      request, it is SQL injection. Pass values as parameters instead: execute("... WHERE title LIKE ?", (pattern,)).
+      (Lesson 7.2)
+    metadata:
+      cwe: "CWE-89: SQL Injection"
+      lesson: "7.2"
+    patterns:
+      - pattern-either:
+          - pattern: $DB.execute(f"...", ...)
+          - pattern: $DB.execute("..." % $X, ...)
+          - pattern: $DB.execute("..." + $X, ...)
+          - pattern: $DB.execute($STR.format(...), ...)
+          - pattern: $DB.executemany(f"...", ...)
+          - patterns:
+              - pattern-inside: |
+                  $Q = f"..."
+                  ...
+              - pattern: $DB.execute($Q, ...)
+          - patterns:
+              - pattern-inside: |
+                  $Q = "..." % $X
+                  ...
+              - pattern: $DB.execute($Q, ...)
+          - patterns:
+              - pattern-inside: |
+                  $Q = "..." + $X
+                  ...
+              - pattern: $DB.execute($Q, ...)
+          - patterns:
+              - pattern-inside: |
+                  $Q = $STR.format(...)
+                  ...
+              - pattern: $DB.execute($Q, ...)
+  - id: course.python.jinja-safe-filter
+    languages: [generic]
+    paths:
+      include: ["*.html", "*.jinja", "*.j2"]
+    severity: ERROR
+    message: >-
+      The |safe filter turns off HTML escaping. On user-written text that is stored XSS. Remove |safe, or clean
+      the HTML with an allow-list sanitiser first. (Lesson 7.4)
+    metadata:
+      cwe: "CWE-79: Cross-site Scripting"
+      lesson: "7.4"
+    pattern: "{{ ... |safe ... }}"

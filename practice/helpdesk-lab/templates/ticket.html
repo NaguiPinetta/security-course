@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body %}
+<p><a href="/">All tickets</a></p>
+<h1>#{{ ticket.id }} {{ ticket.title }}</h1>
+<p>{{ ticket.body }}</p>
+<form action="/tickets/{{ ticket.id }}/status" method="post">
+  <select name="status"><option>open</option><option>closed</option></select> <button>Set status</button>
+</form>
+<h2>Comments</h2>
+<ul>
+{% for c in comments %}
+  {# PLANTED (Lesson 7.4): the safe filter turns autoescaping off, so a comment can carry a script #}
+  <li><b>{{ c.author }}</b>: {{ c.body|safe }}</li>
+{% endfor %}
+</ul>
+<form action="/tickets/{{ ticket.id }}/comments" method="post"><textarea name="body"></textarea> <button>Comment</button></form>
+{% endblock %}

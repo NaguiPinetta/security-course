@@ -1,0 +1,15 @@
+# Course rules for Module 7, beyond injection.yml.
+rules:
+  - id: course.python.shell-command
+    languages: [python]
+    severity: ERROR
+    message: >-
+      A command line is handed to a shell. If any part of it comes from a user, that is command injection. Pass a
+      list of arguments without shell=True: subprocess.run(["tar", "-czf", name, folder]). (Lesson 7.3)
+    metadata:
+      cwe: "CWE-78: OS Command Injection"
+      lesson: "7.3"
+    pattern-either:
+      - pattern: subprocess.$F(..., shell=True, ...)
+      - pattern: os.system(...)
+      - pattern: os.popen(...)

@@ -1,0 +1,16 @@
+# Practice workflow (Lesson 11.2). It sits inside the lab folder, so GitHub never runs it from the course repo.
+# PLANTED (Lesson 11.2): write-all token, moving tags, a pull request title pasted into a shell, a printed secret
+name: CI
+on:
+  pull_request_target:
+permissions: write-all
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - run: echo "Testing ${{ github.event.pull_request.title }}"
+      - run: echo "Using key ${{ secrets.DEPLOY_KEY }}"
+      - run: pip install -r requirements.txt

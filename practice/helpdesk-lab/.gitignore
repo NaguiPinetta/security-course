@@ -1,0 +1,10 @@
+# Made by running the lab and the lessons; not part of the code
+.venv/
+.check/
+__pycache__/
+helpdesk.db
+jar.txt
+lab.log
+helpdesk.log
+archive-*.tar.gz
+*.pickle
