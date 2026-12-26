@@ -150,7 +150,7 @@ Think of a scanner as a smoke alarm. It's fast and never bored, but it doesn't k
 
 You're about to install programs from the internet, so ask the obvious question. How do you know you got the real ones? The installer uses a checksum, a short fingerprint computed from every byte of the file. The expected fingerprints are written in the course's own code. If what arrives doesn't match, the installer stops. That matters, because in March 2026 attackers published a malicious release of Trivy itself. We'll tell that story in Module 10.
 
-Next, the lab. Helpdesk-lab has real bugs, so it also has safety rails. It listens only on the address that means "this computer", so other machines can't reach it. It ignores requests addressed to any other name. Its file bugs can't leave the lab's folder, and its fetching bug can reach only the lab itself. The rails make it safe to be wrong in. They don't make it safe to publish, so never deploy it, and never put real data in it.
+Next, the lab. Helpdesk-lab has real bugs, so it also has safety rails. It listens only on the address that means "this computer", so other machines can't reach it. It refuses requests addressed to any other name. Its file bugs can't leave the lab's folder, and its fetching bug can reach only the lab itself. The rails make it safe to be wrong in. They don't make it safe to publish, so never deploy it, and never put real data in it.
 
 You'll test the rails yourself. Ask the lab to listen on every network address, and it refuses, and tells you why. Send a request addressed to another name, and you get a four hundred: the app heard you and said no.
 

@@ -188,6 +188,6 @@ Why not just strip the quotes, or ban certain words? Because you would be guessi
 
 Two traps remain. Placeholders hold values, not column names or sort order, so map those through a list of names you wrote. And every ORM has a raw-SQL escape hatch, which is exactly as dangerous as an f-string.
 
-Then prove it. The course's Semgrep rule finds string-built SQL. The checker starts your lab on localhost, sends the same probe, and confirms that only alice's tickets come back. Put that probe in your own tests, and the bug can't quietly return.
+Then prove it. The course's Semgrep rule finds string-built SQL. The checker starts your lab on localhost, sends the same probe, and confirms that none of bob's tickets come back. Put that probe in your own tests, and the bug can't quietly return.
 
 </details>

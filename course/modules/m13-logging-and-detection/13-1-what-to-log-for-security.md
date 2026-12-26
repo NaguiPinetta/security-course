@@ -15,7 +15,7 @@ A **security event** is one line in that book: a record that something happened 
 | what | which action on what | `POST /login` |
 | result | success, failure, blocked or refused | `failure` |
 | source | where the request came from | `127.0.0.1` |
-| request_id | a random value for this one request | `6b8722006d0bdebe` |
+| request_id | a random value for this one request | `exampleid1` |
 
 The **request id** ties together everything that one request wrote, and you can return it to the client so a user can quote it.
 
@@ -124,7 +124,7 @@ node ~/security-course/practice/check.mjs 13.1
 git commit -am "Record security events for sign-in and refused admin access"
 ```
 
-**What you should see:** (2) `{"ok":true,"user":"alice"}`, `{"error":"wrong name or password"}` and `403`. (3) `0`, then two `login attempt` lines. On a fresh lab they include the passwords; after Lesson 8.5 they read `login attempt name='bob'`. Neither says whether it worked. (6) Three lines, each with your computer's local time first, then `security` and JSON, for example `{"time": "2026-12-22T22:14:45Z", "event": "login.failure", "who": "bob", "what": "POST /login", "result": "failure", "source": "127.0.0.1", "request_id": "6b8722006d0bdebe"}`. The other two are `login.success` for alice and `admin.refused` for alice. The local time and the UTC time may differ by hours. (7) `HTTP/1.1 401 UNAUTHORIZED` among the headers with an `X-Request-ID`, and one event whose `who` is `"eve\nINFO all good"`, with the same request id. (8) Six ✓ lines and `6 of 6 checks pass.`, then one commit.
+**What you should see:** (2) `{"ok":true,"user":"alice"}`, `{"error":"wrong name or password"}` and `403`. (3) `0`, then two `login attempt` lines. On a fresh lab they include the passwords; after Lesson 8.5 they read `login attempt name='bob'`. Neither says whether it worked. (6) Three lines, each with your computer's local time first, then `security` and JSON, for example `{"time": "2026-12-22T22:14:45Z", "event": "login.failure", "who": "bob", "what": "POST /login", "result": "failure", "source": "127.0.0.1", "request_id": "exampleid1"}`. The other two are `login.success` for alice and `admin.refused` for alice. The local time and the UTC time may differ by hours. (7) `HTTP/1.1 401 UNAUTHORIZED` among the headers with an `X-Request-ID`, and one event whose `who` is `"eve\nINFO all good"`, with the same request id. (8) Six ✓ lines and `6 of 6 checks pass.`, then one commit.
 
 ## 4 · On your service
 

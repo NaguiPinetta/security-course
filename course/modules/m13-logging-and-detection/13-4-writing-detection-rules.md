@@ -96,7 +96,7 @@ cd ~/security-practice/detections
 ~/security-practice/helpdesk-lab/.venv/bin/python run_rule.py ~/security-practice/helpdesk-lab/helpdesk.log
 ```
 
-6. Change `threshold=3` to `threshold=4` and run again.
+6. In `run_rule.py`, change `threshold=3` to `threshold=4` and run again. The script does not read the YAML file: the YAML is the written rule, the script has its own copy of the numbers, so change both when a rule changes.
 
 **What you should see:** (2) `{"ok":true,"user":"bob"}`, three `401`, bob's success again, one `401`, then alice's success. (3) All tests pass. (5) A line for bob, for example `{'who': 'bob', 'source': '127.0.0.1', 'failures': 3, 'time': '2026-12-22T22:20:05Z'}`, and none for alice. Older events in your log that match, such as your test from Lesson 13.3, appear too. (6) The alert with 3 failures that you just made is gone: the same events, one number higher, and the rule misses them. That is a false negative you chose. Older runs of 4 or more still show.
 

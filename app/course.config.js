@@ -13,6 +13,8 @@ export default {
 	kitLede: 'Each module adds one tool to your security kit: templates, policies and ready files for your service at work.',
 	// folder the learner cloned the course into, for the "run it" box
 	repoDir: 'security-course',
+	// our other courses that are online; links to one that is not show as plain text
+	coursesOnline: ['system-design-course', 'docker-course', 'api-design-course'],
 	// localStorage key prefix (keeps two courses on one browser apart)
 	storage: 'sb',
 	cardTypes: [

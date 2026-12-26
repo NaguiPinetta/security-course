@@ -42,7 +42,7 @@ def _check_url(url):
 
 It is an allow-list of destinations with default deny. Note what it still allows: the lab's small "internal" service, which stands in for a cloud metadata endpoint. That is the bug of [Lesson 8.1](../m08-secure-coding-the-server-side/8-1-server-side-request-forgery-ssrf.md). A list is only as good as what is on it.
 
-**What segmentation does not do.** It limits where an attacker can go, not what they can do over an allowed path. The web server can still send a harmful query down the database port. Identity and authorisation on each request are still needed ([Lesson 1.3](../m01-security-concepts/1-3-defence-in-depth-and-zero-trust.md)).
+**What segmentation does not do.** It limits where an attacker can go, not what they can do over an allowed path. The app server can still send a harmful query down the database port. Identity and authorisation on each request are still needed ([Lesson 1.3](../m01-security-concepts/1-3-defence-in-depth-and-zero-trust.md)).
 
 ## 2 · Why it matters
 
@@ -137,7 +137,7 @@ The lab shows the idea inside an application. Its link preview may only reach a 
 
 But look at what the list still allows: that internal service. A list is only as good as what is on it.
 
-And segmentation controls paths, not what travels over them. The web server can still send a harmful query down the allowed database port. You still need identity and authorisation on each request.
+And segmentation controls paths, not what travels over them. The app server can still send a harmful query down the allowed database port. You still need identity and authorisation on each request.
 
 On your service, draw the zones, look for rules open to the whole internet, and list the destinations you really need. Agree any rule change with your team, and write it in section two of your security record.
 

@@ -1,6 +1,6 @@
 # Curriculum decisions
 
-Approved by the owner on 2026-12-17 ("Yes, build it"): https://claude.ai/artifact/Um2aYJ4os86xCLEFoQS4Qk
+Approved by the owner on 2026-12-17 ("Yes, build it"): {proposal}
 
 ## Audience and stance
 - People who build and run software: developers, operators, tech leads. They can read code; no security

@@ -4,7 +4,7 @@
 
 ## Why
 The owner approved the proposal on 2026-12-17 ("Yes, build it"), with its four picks:
-https://claude.ai/artifact/Um2aYJ4os86xCLEFoQS4Qk
+{proposal}
 1. Practice service `helpdesk-lab`: Python + Flask + SQLite, bound to loopback only.
 2. Scanners: Semgrep CE (course rules only), Trivy, gitleaks, OSV-Scanner; OWASP ZAP baseline and Nmap in M14
    only, against localhost.

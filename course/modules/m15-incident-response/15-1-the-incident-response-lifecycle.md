@@ -61,7 +61,7 @@ cd ~/security-practice/helpdesk-lab
 .venv/bin/python app.py --db ~/security-practice/ir/day1/helpdesk.db 2>&1 | tee -a ~/security-practice/ir/day1/server.log
 ```
 
-2. In the second terminal, make four events: a health probe, a sign-in, a wrong password and an admin listing the users:
+2. In the second terminal, make five requests: a health probe, alice's sign-in, a wrong password, the sign-in of carol, an admin, and carol listing the users:
 
 ```bash
 cd ~/security-practice/ir/day1

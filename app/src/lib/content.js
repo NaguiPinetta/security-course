@@ -5,6 +5,7 @@ import { EXERCISES } from './exercises.js';
 import { parseKeys, applyKeys } from './keys.js';
 import { parseExercise, forBrowser } from './check/format.js';
 import assets from './generated/assets.json';
+import { offlineLinks } from './offline-links.js';
 
 const files = import.meta.glob('../../../course/**/*.md', { query: '?raw', import: 'default', eager: true });
 const SRC = Object.fromEntries(Object.entries(files).map(([k, v]) => [k.replace('../../../course/', ''), v]));
@@ -49,8 +50,7 @@ function resolve(href, from) {
 	return decodeURIComponent(u.pathname.slice(1)) + u.hash;
 }
 export function html(md, from) {
-	return marked
-		.parse(md)
+	return offlineLinks(marked.parse(md))
 		.replace(/(href|src)="([^"]+)"/g, (all, attr, v) => {
 			if (/^(https?:|mailto:|#)/.test(v)) return attr === 'href' ? `href="${v}" target="_blank" rel="noopener"` : all;
 			const r = resolve(v, from);

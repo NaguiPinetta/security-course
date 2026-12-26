@@ -1,6 +1,6 @@
 # REPORT-01 · Scaffold, engine, checks, lab and the exemplar lesson
 
-Task: [TASK-01](TASK-01.md). Date: 2026-12-17. Approved plan: https://claude.ai/artifact/Um2aYJ4os86xCLEFoQS4Qk
+Task: [TASK-01](TASK-01.md). Date: 2026-12-17. Approved plan: {proposal}
 
 ## Done
 - **Repo and engine.** `security-course` with git-github-course's app (bced833) and the Python course's

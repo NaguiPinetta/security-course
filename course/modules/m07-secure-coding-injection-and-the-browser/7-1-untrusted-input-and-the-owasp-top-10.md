@@ -144,7 +144,7 @@ Picture a mail room. Anyone can post a letter, write anything in it, and sign an
 
 Your code has a mail room too. Untrusted input is any value that someone outside the code can choose or change. Form fields and query strings, yes, but also headers, cookies, file names, uploads, answers from other services, and rows in your own database that a user wrote.
 
-It comes from our own front end does not make a value trusted, because anyone can send a request without your front end.
+Coming from our own front end does not make a value trusted, because anyone can send a request without your front end.
 
 Where that data crosses into code you control, you have a trust boundary. Then follow the value. The source is where it enters. The sink is where it can do harm: a query, a shell command, a page, a file path. A sink reads text as instructions.
 

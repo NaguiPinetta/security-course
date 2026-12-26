@@ -128,7 +128,7 @@ And what only this course teaches? Threat modelling. Attacking your own code in 
 
 Every lesson starts with two lines: what it covers, and what it doesn't. Read the second one. It's a signpost to the place that does teach the missing topic.
 
-You can choose a route. If you write APIs, go through Modules four, six, seven and eight, then five. If you run the platform, start with networks, then the threat model, then secrets, dependencies, pipelines and platforms. If you lead a small team, take concepts, the threat model, testing, incidents and governance. All of them start with Module zero and pass through Module four, because the threat model tells you which other modules matter most for your service.
+You can choose a route. If you write APIs, go through Modules four, six, seven and eight, then five. If you run the platform, start with networks, then the threat model, then secrets, dependencies, pipelines, platforms and logging. If you lead a small team, take concepts, the threat model, testing, incidents and governance. All of them start with Module zero and pass through Module four, because the threat model tells you which other modules matter most for your service.
 
 When should you follow a link? When you can't do the step on your own service without it. Otherwise note it, and keep going.
 
