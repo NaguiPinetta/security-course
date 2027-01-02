@@ -1,7 +1,7 @@
 <script module>
 	// One Python runner per page, shared by every exercise card. Python loads when the first card shows.
-	import { createRunner } from '$lib/check/runner.js';
-	import HARNESS from '$lib/check/harness.py?raw';
+	import { createRunner } from '#lib/check/runner.js';
+	import HARNESS from '#lib/check/harness.py?raw';
 	let shared = null;
 	const listeners = new Set();
 	let status = 'idle';
@@ -12,11 +12,12 @@
 </script>
 
 <script>
-	import { base } from '$app/paths';
+	import { resolve } from '$app/paths';
 	import { onMount } from 'svelte';
 	import config from '../../../course.config.js';
 	import Md from './Md.svelte';
-	import { store } from '$lib/store.js';
+	import { store } from '#lib/store.js';
+	const base = resolve('/').replace(/\/$/, ''); // the site's address without the last slash
 
 	let { card, onresult } = $props();
 	const key = `code:${card.id}`;

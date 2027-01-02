@@ -3,6 +3,9 @@
   "private": true,
   "version": "0.1.0",
   "type": "module",
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
   "scripts": {
     "sync": "node scripts/sync.mjs",
     "dev": "node scripts/sync.mjs && vite dev",
@@ -17,14 +20,14 @@
     "@codemirror/view": "6.44.3",
     "@fontsource/ibm-plex-sans": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
-    "@sveltejs/adapter-static": "^3.0.10",
-    "@sveltejs/kit": "^2.50.2",
-    "@sveltejs/vite-plugin-svelte": "^6.2.4",
+    "@sveltejs/adapter-static": "^4.0.3",
+    "@sveltejs/kit": "^3.7.0",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "codemirror": "6.0.2",
     "marked": "^17.0.3",
     "pyodide": "314.0.8",
-    "svelte": "^5.51.0",
-    "vite": "^7.3.1",
+    "svelte": "^5.64.0",
+    "vite": "^8.4.6",
     "yaml": "^2.9.1"
   }
 }
